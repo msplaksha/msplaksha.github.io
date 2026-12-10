@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://msplaksha.github.io/mosaic/sitemap.xml

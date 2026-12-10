@@ -4,56 +4,40 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Collaborations | MOSAIC Lab</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=r28">
+  <meta name="description" content="Institutional and clinical collaborations of MOSAIC Lab, Plaksha University." />
+  <meta name="author" content="MOSAIC Lab, Plaksha University" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Collaborations | MOSAIC Lab" />
+  <meta property="og:description" content="Institutional and clinical collaborations of MOSAIC Lab, Plaksha University." />
+  <meta property="og:url" content="https://msplaksha.github.io/mosaic/collaborations.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="media/logo/icon-32.png?v=3" type="image/png">
+  <link rel="apple-touch-icon" href="media/logo/icon-180.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap"></noscript>
+  <script>(function(){try{var r=document.documentElement;if(localStorage.getItem("theme")==="light"){r.setAttribute("data-theme","light");}localStorage.removeItem("motion");}catch(e){}})();</script>
+  <script>window.mosaicIsLight=function(el){return document.documentElement.getAttribute("data-theme")==="light"&&!(el&&el.closest&&el.closest(".dark-island"));};</script>
+  <script src="theme-runtime.js?v=r28" defer></script>
+  <script src="nav-runtime.js?v=r28" defer></script>
+  <script src="canvas-runtime.js?v=r28" defer></script>
+  <script src="motion/page-bg.js?v=r28" defer></script>
+  <script src="motion/card-tilt.js?v=r28" defer></script>
+  <style>
+    .collab-hero{ position:relative; min-height:230px; display:flex; align-items:flex-end; overflow:hidden;
+      border:1px solid rgba(255,255,255,.08); border-radius:16px; background:#0a0c11; margin-bottom:var(--space-5); }
+    .collab-hero canvas.collab-net{ position:absolute; inset:0; width:100%; height:100%; z-index:0; display:block; }
+    .collab-hero::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:linear-gradient(180deg, rgba(10,12,17,.10) 0%, rgba(10,12,17,.34) 55%, rgba(10,12,17,.74) 100%); }
+    .collab-hero-text{ position:relative; z-index:2; padding:26px 26px 22px; max-width:70ch; }
+    .collab-hero-text .section-title{ margin:0 0 6px; color:#f2f4f9; }
+    .collab-hero-text .muted{ margin:0; color:#c6ccd8; }
+    @media (max-width:600px){ .collab-hero{ min-height:190px; } .collab-hero-text{ padding:18px; } }
+  </style>
+  <meta name="theme-color" content="#14161c">
 </head>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const toggle = document.getElementById("theme-toggle");
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved === "light") {
-    root.setAttribute("data-theme","light");
-    toggle.textContent = "☀️";
-  } else {
-    toggle.textContent = "🌙";
-  }
-  toggle?.addEventListener("click", () => {
-    const lightMode = root.getAttribute("data-theme") === "light";
-    if (lightMode) {
-      root.removeAttribute("data-theme");
-      toggle.textContent = "🌙";
-      localStorage.setItem("theme","dark");
-    } else {
-      root.setAttribute("data-theme","light");
-      toggle.textContent = "☀️";
-      localStorage.setItem("theme","light");
-    }
-  });
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const menuButton = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
-  if (!menuButton || !nav) return;
-
-  function closeMenu() {
-    nav.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded", "false");
-  }
-
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 860) closeMenu();
-  });
-});
-</script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const buttons = document.querySelectorAll(".abstract-toggle");
@@ -73,141 +57,62 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  document.querySelectorAll("[data-update-status]").forEach(tag => {
-    const start = new Date(`${tag.dataset.startDate}T00:00:00`);
-    const end = new Date(`${tag.dataset.endDate || tag.dataset.startDate}T00:00:00`);
-    tag.classList.remove("is-upcoming", "is-ongoing");
-
-    if (today < start) {
-      tag.textContent = "Upcoming";
-      tag.classList.add("is-upcoming");
-    } else if (today <= end) {
-      tag.textContent = "Ongoing";
-      tag.classList.add("is-ongoing");
-    } else {
-      tag.textContent = "";
-    }
-  });
-});
-</script>
-<script>
 // Fade-up on scroll for .reveal elements
 document.addEventListener("DOMContentLoaded", function () {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.remove("reveal-pending");
         e.target.classList.add("revealed");
         obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
-      el.classList.add("revealed");
-    } else {
-      el.classList.add("reveal-pending");
-      obs.observe(el);
-    }
-  });
+  }, { rootMargin: "0px 0px 200% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
 });
 </script>
 
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="container">
 
 <header class="site-header">
   <div class="brand">
-    <a href="index.html" class="logo-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="logo-img" aria-label="MOSAIC logo">
-  <defs>
-    <clipPath id="lc"><circle cx="40" cy="40" r="36"/></clipPath>
-    <style>
-      .lt{animation:lt 4s ease-in-out infinite}
-      .lt:nth-child(1){animation-delay:0s}
-      .lt:nth-child(2){animation-delay:.4s}
-      .lt:nth-child(3){animation-delay:.8s}
-      .lt:nth-child(4){animation-delay:1.2s}
-      .lt:nth-child(5){animation-delay:1.6s}
-      .lt:nth-child(6){animation-delay:2s}
-      .lt:nth-child(7){animation-delay:2.4s}
-      .lt:nth-child(8){animation-delay:2.8s}
-      .lt:nth-child(9){animation-delay:.2s}
-      .lt:nth-child(10){animation-delay:.6s}
-      .lt:nth-child(11){animation-delay:1s}
-      .lt:nth-child(12){animation-delay:1.4s}
-      .lt:nth-child(13){animation-delay:1.8s}
-      .lt:nth-child(14){animation-delay:2.2s}
-      .lt:nth-child(15){animation-delay:2.6s}
-      .lt:nth-child(16){animation-delay:3s}
-      @keyframes lt{0%,100%{opacity:.45}50%{opacity:.95}}
-      .flow-ring{animation:spin 18s linear infinite}
-      @keyframes spin{from{transform:rotate(0deg) translate(-40px,-40px)}
-                       to{transform:rotate(360deg) translate(-40px,-40px)}}
-    </style>
-  </defs>
-  <!-- border ring -->
-  <circle cx="40" cy="40" r="36" fill="#0e0e14" stroke="url(#lg1)" stroke-width="1.5"/>
-  <defs>
-    <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7b61ff"/>
-      <stop offset="50%" stop-color="#ff6fd8"/>
-      <stop offset="100%" stop-color="#3ee8b5"/>
-    </linearGradient>
-  </defs>
-  <!-- mosaic tiles clipped to circle -->
-  <g clip-path="url(#lc)">
-    <rect class="lt" x="4"  y="4"  width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="23" y="4"  width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="42" y="4"  width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="61" y="4"  width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="4"  y="23" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="23" y="23" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="42" y="23" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="61" y="23" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="4"  y="42" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="23" y="42" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="42" y="42" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="61" y="42" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="4"  y="61" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="23" y="61" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="42" y="61" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="61" y="61" width="17" height="17" rx="2" fill="#7b61ff"/>
-  </g>
-  <!-- M letter overlay -->
-  <text x="40" y="52" text-anchor="middle"
-        font-family="Space Grotesk,system-ui,sans-serif"
-        font-size="38" font-weight="900"
-        fill="white" opacity="0.92">M</text>
-</svg></a>
+    <a href="index.html" class="logo-link"><span class="logo-tree" role="img" aria-label="MOSAIC Lab logo"></span></a>
     <div class="brand-text">
-      <span class="brand-wordmark">M<span class="brand-o">O</span>SAIC</span>
-      <p class="brand-sub">Lab &middot; Molecular Omics, Structure &amp; Image Computing</p>
+      <span class="brand-name">MOSAIC <span>LAB</span></span>
+      <span class="brand-tag">Molecular Omics, Structure &amp; Image Computing</span>
     </div>
   </div>
-  <button id="menu-toggle" class="menu-toggle" type="button"
-          aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="site-nav" class="header-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="updates.html">Updates</a>
-    <a href="projects.html">Research</a>
-    <a href="members.html">Members</a>
-    <a href="collaborations.html" class="active-nav">Collaborations</a>
-    <a href="publications.html">Publications</a>
-    <a href="join.html">Join</a>
-    <button id="theme-toggle" class="theme-toggle">🌙</button>
+  <nav class="header-nav" aria-label="Primary">
+    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <ul id="site-menu" class="site-menu" popover="auto">
+      <li class="menu-close-item"><button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="updates.html">Updates</a></li>
+      <li><a href="projects.html">Research</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="collaborations.html" class="active-nav">Collaborations</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="join.html">Join</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between dark and light theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 12.7A8 8 0 1 1 11.3 4a6.5 6.5 0 0 0 8.7 8.7z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></g></svg>
+    </button>
   </nav>
 </header>
+<main>
 
 
 <section>
-  <h2 class="section-title">Collaborations</h2>
-  <p class="muted">MOSAIC partners with hospitals and research institutes to connect computational findings with clinical practice. Our collaborations span genomics, structural biology, imaging, and therapeutics.</p>
+  <div class="collab-hero dark-island reveal">
+    <canvas class="collab-net" aria-hidden="true"></canvas>
+    <div class="collab-hero-text">
+      <h1 class="section-title">Collaborations</h1>
+      <h2 class="sr-only">Partner institutions</h2>
+      <p class="muted">MOSAIC partners with hospitals and research institutes to connect computational findings with clinical practice.</p>
+    </div>
+  </div>
   <div class="collab-grid">
       <div class="collab-card reveal">
         <div class="collab-card-top">
@@ -215,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="collab-tag">Cardiac Omics</span><span class="collab-tag">Multi-Omics</span>
         </div>
         <p class="collab-desc">Joint research on germline variants in pediatric disease and cardiac multi-omics, using patient cohorts from North India.</p>
-        <a class="collab-link" href="https://pgimer.edu.in/" target="_blank">Visit website →</a>
+        <a class="collab-link" href="https://pgimer.edu.in/" target="_blank" rel="noopener noreferrer">Visit website →</a>
       </div>
       <div class="collab-card reveal">
         <div class="collab-card-top">
@@ -223,7 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="collab-tag">Deep Learning</span><span class="collab-tag">Imaging</span>
         </div>
         <p class="collab-desc">Collaborative work on deep learning imaging, alternative splicing analysis, and structural modeling of disease-relevant proteins.</p>
-        <a class="collab-link" href="https://www.iisermohali.ac.in/" target="_blank">Visit website →</a>
+        <a class="collab-link" href="https://www.iisermohali.ac.in/" target="_blank" rel="noopener noreferrer">Visit website →</a>
       </div>
       <div class="collab-card reveal">
         <div class="collab-card-top">
@@ -231,22 +136,150 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="collab-tag">Iron Biology</span>
         </div>
         <p class="collab-desc">Collaborative development of hepcidin-targeting molecules for treating anemia and iron dysregulation, with a focus on India-prevalent conditions.</p>
-        <a class="collab-link" href="https://puchd.ac.in/" target="_blank">Visit website →</a>
+        <a class="collab-link" href="https://puchd.ac.in/" target="_blank" rel="noopener noreferrer">Visit website →</a>
       </div>
       <div class="collab-card reveal">
         <div class="collab-card-top">
-          <h3>Tata Memorial Cancer Center, New Chd.</h3>
-          <span class="collab-tag">Cancer Genomics</span>
+          <h3>University Hospital Mannheim, Germany</h3>
+          <span class="collab-tag">Clinical Research</span><span class="collab-tag">International</span>
         </div>
-        <p class="collab-desc">Upcoming collaboration focused on identifying molecular signatures unique to Indian cancer patients, to improve diagnostic accuracy and treatment outcomes.</p>
-        <a class="collab-link" href="https://hbchs.tmc.gov.in/" target="_blank">Visit website →</a>
+        <p class="collab-desc">An international collaboration with University Hospital Mannheim (Medical Faculty Mannheim, Heidelberg University), linking MOSAIC's computational work with clinical research in Germany.</p>
+        <a class="collab-link" href="https://www.umm.de/" target="_blank" rel="noopener noreferrer">Visit website →</a>
       </div></div>
 </section>
 
 
+</main>
 </div>
-<footer class="site-footer">
-  <p>Designed with AI &middot; Updated and maintained by MOSAIC Lab members</p>
+<nav class="thumb-bar" aria-label="Quick navigation">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>Research</span></a>
+  <a href="members.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span>People</span></a>
+  <a href="updates.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>News</span></a>
+  <button type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Menu</span></button>
+</nav>
+<footer class="msc-footer">
+  <svg class="msc-edge" aria-hidden="true"></svg>
+  <div class="msc-foot-inner">
+    <span class="msc-wm">M<b>O</b>SAIC</span>
+    <p class="msc-tag">Molecular Omics, Structure &amp; Image Computing</p>
+    <div class="msc-meta">Plaksha University &middot; Mohali, India</div>
+    <div class="msc-divider"></div>
+    <nav class="msc-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+    <a href="updates.html">Updates</a>
+      <a href="projects.html">Research</a>
+      <a href="members.html">Members</a>
+      <a href="collaborations.html">Collaborations</a>
+      <a href="publications.html">Publications</a>
+      <a href="join.html">Join</a>
+    </nav>
+    <div class="msc-cr">Crafted with AI, maintained by the lab.<span class="msc-sep">&middot;</span><span class="msc-yr">&copy; 2026 MOSAIC Lab</span></div>
+  </div>
 </footer>
+<script src="footer.js?v=r28" defer></script>
+<script>
+// Collaboration network — a live constellation behind the header.
+(function () {
+  var canvas = document.querySelector(".collab-net");
+  if (!canvas) return;
+  var requestAnimationFrame = function (cb) { return window.MosaicCanvasRuntime ? window.MosaicCanvasRuntime.raf(cb) : window.requestAnimationFrame(cb); };
+  var cancelAnimationFrame = function (id) { return window.MosaicCanvasRuntime ? window.MosaicCanvasRuntime.caf(id) : window.cancelAnimationFrame(id); };
+
+  var ctx = canvas.getContext("2d"), dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TAU = 6.2832, BG, COL, COMP, LB;
+  function light() { return window.mosaicIsLight ? window.mosaicIsLight(canvas) : document.documentElement.getAttribute("data-theme") === "light"; }
+  function applyTheme() { var L = light();
+    BG   = L ? "247,249,250" : "10,12,17";                            // light --card so trails fade into the raised panel
+    COL  = L ? ["9,104,120", "70,50,176", "176,38,104"]               // deeper ink palette (light) — reads on the paper, no fog
+             : ["0,229,255", "124,77,255", "255,64,170"];             // cyber palette (dark mode)
+    COMP = L ? "source-over" : "lighter";                             // additive glow only reads on black
+    LB   = L ? 2.1 : 1;                                               // lift faint links on light ground
+  }
+  var COUNT = 150, SPEED = 1.4, WANDER = 0.35, REACH = 100,            // tuned settings
+      LINK_GLOW = 0.35, LINK_W = 0.9, NODE_GLOW = 0.7, TRAIL = 60, HUBS = 3, HUB_PULSE = true;
+  var FADE = 0.5 - (TRAIL / 100) * 0.46;
+  var nodes = [], W = 0, H = 0, raf = 0, running = false, frameInterval = 0;
+  var gridCols = 0, gridRows = 0, grid = [];
+  function fit() {
+    var r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = (window.innerWidth < 700) ? Math.min(60, COUNT) : COUNT;   // cap on small screens for smoothness
+    frameInterval = (window.innerWidth < 700) ? 1000 / 30 : 0;       // keep motion, cap phone work at 30 fps
+    gridCols = Math.max(1, Math.ceil(W / REACH)); gridRows = Math.max(1, Math.ceil(H / REACH));
+    grid = [];
+    for (var b = 0; b < gridCols * gridRows; b++) grid.push([]);
+    nodes = [];
+    for (var i = 0; i < n; i++) { var hub = i < HUBS;
+      nodes.push({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * TAU, ci: i % 3, hub: hub, ph: Math.random() * TAU }); }
+  }
+  var sprites = null, spriteKey = "", LEVELS = 6, cost = 0;
+  function glowSprite(rgb) {
+    var c = document.createElement("canvas"), S = 64; c.width = c.height = S;
+    var g = c.getContext("2d"), gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    gr.addColorStop(0, "rgba(" + rgb + "," + Math.min(1, 0.55 + NODE_GLOW * 0.3).toFixed(2) + ")"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
+    g.fillStyle = gr; g.fillRect(0, 0, S, S); return c;
+  }
+  function draw(t) {
+    var t0 = performance.now();
+    if (spriteKey !== COL.join("|")) { spriteKey = COL.join("|"); sprites = COL.map(glowSprite); }
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(" + BG + "," + FADE + ")"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = COMP;
+    var i, j, k, sp = 0.5 * SPEED, R2 = REACH * REACH;
+    for (i = 0; i < nodes.length; i++) { var p = nodes[i]; p.a += (Math.random() - 0.5) * WANDER * 0.5; p.x += Math.cos(p.a) * sp; p.y += Math.sin(p.a) * sp;
+      if (p.x < 0) { p.x = 0; p.a = Math.PI - p.a; } if (p.x > W) { p.x = W; p.a = Math.PI - p.a; } if (p.y < 0) { p.y = 0; p.a = -p.a; } if (p.y > H) { p.y = H; p.a = -p.a; } }
+    for (i = 0; i < grid.length; i++) grid[i].length = 0;
+    for (i = 0; i < nodes.length; i++) {
+      var node = nodes[i], gx = Math.max(0, Math.min(gridCols - 1, Math.floor(node.x / REACH)));
+      var gy = Math.max(0, Math.min(gridRows - 1, Math.floor(node.y / REACH)));
+      grid[gy * gridCols + gx].push(i);
+    }
+    // Links are batched into one path per colour x alpha level x width, instead of one stroke per link.
+    var buckets = [];
+    for (i = 0; i < nodes.length; i++) {
+      var a = nodes[i], ax = Math.floor(a.x / REACH), ay = Math.floor(a.y / REACH);
+      for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) {
+        var cx = ax + ox, cy = ay + oy;
+        if (cx < 0 || cy < 0 || cx >= gridCols || cy >= gridRows) continue;
+        var near = grid[cy * gridCols + cx];
+        for (j = 0; j < near.length; j++) {
+          var ni = near[j]; if (ni <= i) continue;
+          var bb = nodes[ni], dx = a.x - bb.x, dy = a.y - bb.y, d2 = dx * dx + dy * dy;
+          if (d2 < R2) {
+            var lvl = Math.min(LEVELS - 1, Math.floor((1 - Math.sqrt(d2) / REACH) * LEVELS));
+            var key = (a.ci * LEVELS + lvl) * 2 + ((a.hub || bb.hub) ? 1 : 0);
+            (buckets[key] || (buckets[key] = [])).push(a.x, a.y, bb.x, bb.y);
+          }
+        }
+      }
+    }
+    for (k = 0; k < buckets.length; k++) {
+      var seg = buckets[k]; if (!seg) continue;
+      var ci = Math.floor(k / (2 * LEVELS)), lv = Math.floor(k / 2) % LEVELS, hubLine = k % 2;
+      var al = Math.min(0.85, ((lv + 0.5) / LEVELS) * LINK_GLOW * LB);
+      ctx.strokeStyle = "rgba(" + COL[ci] + "," + al.toFixed(3) + ")"; ctx.lineWidth = hubLine ? LINK_W * 1.6 : LINK_W;
+      ctx.beginPath();
+      for (j = 0; j < seg.length; j += 4) { ctx.moveTo(seg[j], seg[j + 1]); ctx.lineTo(seg[j + 2], seg[j + 3]); }
+      ctx.stroke();
+    }
+    for (i = 0; i < nodes.length; i++) { var q = nodes[i], rr = q.hub ? 3.4 : 1.8; if (q.hub && HUB_PULSE) rr *= 1 + 0.4 * Math.sin(t * 0.004 + q.ph);
+      var Rg = rr * 3 * (0.5 + NODE_GLOW * 0.5);
+      ctx.drawImage(sprites[q.ci], q.x - Rg, q.y - Rg, Rg * 2, Rg * 2); }
+    ctx.globalCompositeOperation = "source-over";
+    // Slow devices: if frames stay expensive, thin the network (never below 40 nodes, hubs kept first).
+    cost = cost * 0.9 + (performance.now() - t0) * 0.1;
+    if (cost > 12 && nodes.length > 40) { nodes.length = Math.max(40, Math.floor(nodes.length * 0.8)); cost = 8; }
+  }
+  function loop(t) { if (!frameInterval || !loop.last || t - loop.last >= frameInterval) { draw(t || 0); loop.last = t; } raf = requestAnimationFrame(loop); }
+  function start() { if (running) return; running = true; if (reduce) { draw(performance.now()); running = false; return; } raf = requestAnimationFrame(loop); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  applyTheme(); fit();
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.01 }).observe(canvas);
+  else start();
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function(){ fit(); if(!running&&reduce) draw(performance.now()); }, 160); });
+  try { var mo = new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { if (m[i].attributeName === "data-theme") { applyTheme(); ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgb(" + BG + ")"; ctx.fillRect(0, 0, W, H); draw(performance.now()); break; } } }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
+})();
+</script>
 </body>
 </html>

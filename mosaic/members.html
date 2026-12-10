@@ -4,56 +4,44 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Our Team | MOSAIC Lab</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Meet the MOSAIC Lab team at Plaksha University - principal investigator, doctoral and postdoctoral researchers, and alumni working at the interface of computation and molecular biology." />
+  <meta name="author" content="MOSAIC Lab, Plaksha University" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Our Team | MOSAIC Lab" />
+  <meta property="og:description" content="Meet the MOSAIC Lab team - PI, doctoral and postdoctoral researchers, and alumni." />
+  <meta property="og:url" content="https://msplaksha.github.io/mosaic/members.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="media/logo/icon-32.png?v=3" type="image/png">
+  <link rel="apple-touch-icon" href="media/logo/icon-180.png?v=3">
+  <link rel="stylesheet" href="styles.css?v=r28">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap"></noscript>
+  <script>(function(){try{var r=document.documentElement;if(localStorage.getItem("theme")==="light"){r.setAttribute("data-theme","light");}localStorage.removeItem("motion");}catch(e){}})();</script>
+  <script>window.mosaicIsLight=function(el){return document.documentElement.getAttribute("data-theme")==="light"&&!(el&&el.closest&&el.closest(".dark-island"));};</script>
+  <script src="theme-runtime.js?v=r28" defer></script>
+  <script src="nav-runtime.js?v=r28" defer></script>
+  <script src="canvas-runtime.js?v=r28" defer></script>
+  <script src="motion/page-bg.js?v=r28" defer></script>
+  <script src="motion/card-tilt.js?v=r28" defer></script>
+  <script src="motion/members.js?v=r28" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Monika Sharma",
+    "jobTitle": "Principal Investigator",
+    "worksFor": { "@type": "Organization", "name": "MOSAIC Lab, Plaksha University" },
+    "url": "https://msplaksha.github.io/mosaic/members.html",
+    "sameAs": [
+      "https://in.linkedin.com/in/monika-sharma-36076a16",
+      "https://orcid.org/0000-0001-9864-3298"
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#14161c">
 </head>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const toggle = document.getElementById("theme-toggle");
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved === "light") {
-    root.setAttribute("data-theme","light");
-    toggle.textContent = "☀️";
-  } else {
-    toggle.textContent = "🌙";
-  }
-  toggle?.addEventListener("click", () => {
-    const lightMode = root.getAttribute("data-theme") === "light";
-    if (lightMode) {
-      root.removeAttribute("data-theme");
-      toggle.textContent = "🌙";
-      localStorage.setItem("theme","dark");
-    } else {
-      root.setAttribute("data-theme","light");
-      toggle.textContent = "☀️";
-      localStorage.setItem("theme","light");
-    }
-  });
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const menuButton = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
-  if (!menuButton || !nav) return;
-
-  function closeMenu() {
-    nav.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded", "false");
-  }
-
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 860) closeMenu();
-  });
-});
-</script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const buttons = document.querySelectorAll(".abstract-toggle");
@@ -63,34 +51,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!abstract) return;
       if (abstract.style.display === "none" || abstract.style.display === "") {
         abstract.style.display = "block";
-        btn.textContent = "Hide Abstract ▴";
+        btn.textContent = "Hide Abstract";
       } else {
         abstract.style.display = "none";
-        btn.textContent = "Show Abstract ▾";
+        btn.textContent = "Show Abstract";
       }
     });
-  });
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  document.querySelectorAll("[data-update-status]").forEach(tag => {
-    const start = new Date(`${tag.dataset.startDate}T00:00:00`);
-    const end = new Date(`${tag.dataset.endDate || tag.dataset.startDate}T00:00:00`);
-    tag.classList.remove("is-upcoming", "is-ongoing");
-
-    if (today < start) {
-      tag.textContent = "Upcoming";
-      tag.classList.add("is-upcoming");
-    } else if (today <= end) {
-      tag.textContent = "Ongoing";
-      tag.classList.add("is-ongoing");
-    } else {
-      tag.textContent = "";
-    }
   });
 });
 </script>
@@ -100,269 +66,219 @@ document.addEventListener("DOMContentLoaded", function () {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.remove("reveal-pending");
         e.target.classList.add("revealed");
         obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
-      el.classList.add("revealed");
-    } else {
-      el.classList.add("reveal-pending");
-      obs.observe(el);
-    }
-  });
+  }, { rootMargin: "0px 0px 200% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
 });
 </script>
 
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="container">
 
 <header class="site-header">
   <div class="brand">
-    <a href="index.html" class="logo-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="logo-img" aria-label="MOSAIC logo">
-  <defs>
-    <clipPath id="lc"><circle cx="40" cy="40" r="36"/></clipPath>
-    <style>
-      .lt{animation:lt 4s ease-in-out infinite}
-      .lt:nth-child(1){animation-delay:0s}
-      .lt:nth-child(2){animation-delay:.4s}
-      .lt:nth-child(3){animation-delay:.8s}
-      .lt:nth-child(4){animation-delay:1.2s}
-      .lt:nth-child(5){animation-delay:1.6s}
-      .lt:nth-child(6){animation-delay:2s}
-      .lt:nth-child(7){animation-delay:2.4s}
-      .lt:nth-child(8){animation-delay:2.8s}
-      .lt:nth-child(9){animation-delay:.2s}
-      .lt:nth-child(10){animation-delay:.6s}
-      .lt:nth-child(11){animation-delay:1s}
-      .lt:nth-child(12){animation-delay:1.4s}
-      .lt:nth-child(13){animation-delay:1.8s}
-      .lt:nth-child(14){animation-delay:2.2s}
-      .lt:nth-child(15){animation-delay:2.6s}
-      .lt:nth-child(16){animation-delay:3s}
-      @keyframes lt{0%,100%{opacity:.45}50%{opacity:.95}}
-      .flow-ring{animation:spin 18s linear infinite}
-      @keyframes spin{from{transform:rotate(0deg) translate(-40px,-40px)}
-                       to{transform:rotate(360deg) translate(-40px,-40px)}}
-    </style>
-  </defs>
-  <!-- border ring -->
-  <circle cx="40" cy="40" r="36" fill="#0e0e14" stroke="url(#lg1)" stroke-width="1.5"/>
-  <defs>
-    <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7b61ff"/>
-      <stop offset="50%" stop-color="#ff6fd8"/>
-      <stop offset="100%" stop-color="#3ee8b5"/>
-    </linearGradient>
-  </defs>
-  <!-- mosaic tiles clipped to circle -->
-  <g clip-path="url(#lc)">
-    <rect class="lt" x="4"  y="4"  width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="23" y="4"  width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="42" y="4"  width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="61" y="4"  width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="4"  y="23" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="23" y="23" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="42" y="23" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="61" y="23" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="4"  y="42" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="23" y="42" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="42" y="42" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="61" y="42" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="4"  y="61" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="23" y="61" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="42" y="61" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="61" y="61" width="17" height="17" rx="2" fill="#7b61ff"/>
-  </g>
-  <!-- M letter overlay -->
-  <text x="40" y="52" text-anchor="middle"
-        font-family="Space Grotesk,system-ui,sans-serif"
-        font-size="38" font-weight="900"
-        fill="white" opacity="0.92">M</text>
-</svg></a>
+    <a href="index.html" class="logo-link" aria-label="MOSAIC Lab home"><span class="logo-tree" role="img" aria-label="MOSAIC Lab logo"></span></a>
     <div class="brand-text">
-      <span class="brand-wordmark">M<span class="brand-o">O</span>SAIC</span>
-      <p class="brand-sub">Lab &middot; Molecular Omics, Structure &amp; Image Computing</p>
+      <span class="brand-name">MOSAIC <span>LAB</span></span>
+      <span class="brand-tag">Molecular Omics, Structure &amp; Image Computing</span>
     </div>
   </div>
-  <button id="menu-toggle" class="menu-toggle" type="button"
-          aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="site-nav" class="header-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="updates.html">Updates</a>
-    <a href="projects.html">Research</a>
-    <a href="members.html" class="active-nav">Members</a>
-    <a href="collaborations.html">Collaborations</a>
-    <a href="publications.html">Publications</a>
-    <a href="join.html">Join</a>
-    <button id="theme-toggle" class="theme-toggle">🌙</button>
+  <nav class="header-nav" aria-label="Primary">
+    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <ul id="site-menu" class="site-menu" popover="auto">
+      <li class="menu-close-item"><button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="updates.html">Updates</a></li>
+      <li><a href="projects.html">Research</a></li>
+      <li><a href="members.html" class="active-nav" aria-current="page">Members</a></li>
+      <li><a href="collaborations.html">Collaborations</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="join.html">Join</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between dark and light theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 12.7A8 8 0 1 1 11.3 4a6.5 6.5 0 0 0 8.7 8.7z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></g></svg>
+    </button>
   </nav>
 </header>
+<main>
 
 
 <section>
-  <h2 class="section-title">Our Team</h2>
+  <h1 class="section-title">Our Team</h1>
   <div class="member-grid">
-        <div class='pi-banner reveal'>
-            <img class='pi-banner-photo' src='members/Monika.jpg' alt='Monika Sharma, Ph.D.'>
-            <div class='pi-banner-content'>
-                <h2 class='pi-banner-name'>Monika Sharma, Ph.D.</h2>
-                <p class='pi-banner-role'>Principal Investigator</p>
-                <p class='pi-banner-bio'>Group leader, who believes in leading by example. Her projects reflects the lab&#x27;s ethos, and drawing on her multidisciplinary background spanning chemistry, biology and computer science, she guides individual projects with blend of literature informed domain knowledge with strong data driven approaches.</p>
-                <div class='pi-sections'><div class='pi-section'><h4>Education</h4><ul><li>PhD in Computational Natural Sciences, IIIT Hyderabad, 2012</li></ul></div><div class='pi-section'><h4>Experience</h4><ul><li>Postdoctoral Fellow, Miichigan State University, USA: 2012-2013</li><li>Postdoctoral Fellow, NINDS, NIH, Bethesda, USA: 2013-2014</li><li>Indian Institute of Science Education and Research Mohali: 2015-2021</li><li>Plaksha University: 2021 onwards</li></ul></div><div class='pi-section'><h4>Research Areas</h4><ul><li>Protein structure analysis</li><li>Molecular dynamics, monte carlo and stochastic simulations</li><li>Systems-level multiomics</li><li>Machine learning for molecular biology</li></ul></div></div>
-                <div class='pi-links'><a class="mini-link" href="mailto:msplaksha[@]gmail[dot]com"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M20 4H4a2 2 0 0 0-2 2v12a2
-2 0 0 0 2 2h16a2 2 0 0 0
-2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5
-8-5v2z'/></svg></a><a class="mini-link" href="https://in.linkedin.com/in/monika-sharma-36076a16" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0
-1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0
-1 2-2h14M8 17v-7H6v7h2M7
-7.75A1.25 1.25 0 1 0 7 5a1.25
-1.25 0 0 0 0 2.75M18
-17v-4.5c0-2.25-2-3.25-3.5-3.25S12
-10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8
-1.75-1.8S15.5 11.55 15.5 12.8V17h2z'/></svg></a><a class="mini-link" href="https://orcid.org/0000-0001-9864-3298" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M12 2a10 10 0 1 0
-0 20a10 10 0 0 0 0-20zm0
-4a6 6 0 1 1 0 12a6 6 0 0 1
-0-12z'/></svg></a></div>
-            </div>
+    <div class="pi-banner pi-film dark-island reveal">
+      <img class="pi-banner-photo" src="members/Monika.webp" alt="Monika Sharma, Ph.D." fetchpriority="high" decoding="async">
+      <div class="pi-banner-content">
+        <h2 class="pi-banner-name">Monika Sharma, Ph.D.</h2>
+        <p class="pi-banner-role">Principal Investigator</p>
+        <p class="pi-banner-bio">Group leader, who believes in leading by example. Her projects reflect the lab's ethos, and drawing on her multidisciplinary background spanning chemistry, biology and computer science, she guides individual projects with a blend of literature-informed domain knowledge and strong data-driven approaches.</p>
+        <h3 class="pi-sub">Research areas</h3>
+        <ul class="topic-tags big"><li>Protein structure analysis</li><li>Molecular dynamics, Monte Carlo and stochastic simulations</li><li>Systems-level multiomics</li><li>Machine learning for molecular biology</li></ul>
+        <h3 class="pi-sub">Path</h3>
+        <ol class="pi-path"><li><b>2012</b><span>PhD in Computational Natural Sciences, IIIT Hyderabad</span></li><li><b>2012&ndash;13</b><span>Postdoctoral Fellow, Michigan State University</span></li><li><b>2013&ndash;14</b><span>Postdoctoral Fellow, NINDS, NIH, Bethesda</span></li><li><b>2015&ndash;21</b><span>IISER Mohali</span></li><li><b>2021&ndash;</b><span>Plaksha University</span></li></ol>
+        <div class="pi-links">
+          <a class="mini-link" href="mailto:msplaksha@gmail.com" aria-label="Email Monika Sharma"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+          <a class="mini-link" href="https://in.linkedin.com/in/monika-sharma-36076a16" target="_blank" rel="noopener noreferrer" aria-label="Monika Sharma on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 7.75A1.25 1.25 0 1 0 7 5a1.25 1.25 0 0 0 0 2.75M18 17v-4.5c0-2.25-2-3.25-3.5-3.25S12 10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8 1.75-1.8S15.5 11.55 15.5 12.8V17h2z"/></svg></a>
+          <a class="mini-link" href="https://orcid.org/0000-0001-9864-3298" target="_blank" rel="noopener noreferrer" aria-label="Monika Sharma on ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12a6 6 0 0 1 0-12z"/></svg></a>
         </div>
-        <div class='member-card reveal'>
-            <img src='members/megha.png' alt='Megha Gupta' style='object-position:center center'>
-            <h3>Megha Gupta</h3>
-            <p class='role'>Doctoral Researcher</p>
-            <p class='bio small-bio'>Megha works on rare disease biomarker discovery, beginning from ALS. She would be integrating genomic, transcriptomic, and methylomic signals to decode early molecular signatures of neurodegeneration in ALS</p>
-            <div class='member-links'><a class="mini-link" href="mailto:megha.gupta@plaksha.edu.in"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M20 4H4a2 2 0 0 0-2 2v12a2
-2 0 0 0 2 2h16a2 2 0 0 0
-2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5
-8-5v2z'/></svg></a><a class="mini-link" href="https://in.linkedin.com/in/megha-gupta-177297171" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0
-1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0
-1 2-2h14M8 17v-7H6v7h2M7
-7.75A1.25 1.25 0 1 0 7 5a1.25
-1.25 0 0 0 0 2.75M18
-17v-4.5c0-2.25-2-3.25-3.5-3.25S12
-10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8
-1.75-1.8S15.5 11.55 15.5 12.8V17h2z'/></svg></a></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="poster-grid">
+    <article class="member-card poster reveal t-systems" tabindex="0">
+      <img src="members/megha.webp" alt="Megha Gupta" loading="lazy" decoding="async">
+      <span class="poster-shade" aria-hidden="true"></span>
+      <div class="poster-cap">
+        <h3>Megha Gupta</h3>
+        <p class="role">Doctoral Researcher</p>
+      </div>
+      <div class="poster-more">
+        <p class="bio">Megha works on rare disease biomarker discovery, beginning from ALS. She would be integrating genomic, transcriptomic, and methylomic signals to decode early molecular signatures of neurodegeneration in ALS.</p>
+        <ul class="topic-tags"><li>Genomics</li><li>Methylomics</li><li>Neurodegeneration</li></ul>
+        <div class="member-links">
+        <a class="mini-link" href="mailto:megha.gupta@plaksha.edu.in" aria-label="Email Megha Gupta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        <a class="mini-link" href="https://in.linkedin.com/in/megha-gupta-177297171" target="_blank" rel="noopener noreferrer" aria-label="Megha Gupta on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 7.75A1.25 1.25 0 1 0 7 5a1.25 1.25 0 0 0 0 2.75M18 17v-4.5c0-2.25-2-3.25-3.5-3.25S12 10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8 1.75-1.8S15.5 11.55 15.5 12.8V17h2z"/></svg></a>
         </div>
-        <div class='member-card reveal'>
-            <img src='members/kraticka.png' alt='Kraticka Singhal' style='object-position:center 25%'>
-            <h3>Kraticka Singhal</h3>
-            <p class='role'>Doctoral Researcher (Joint with PGIMER, Chd)</p>
-            <p class='bio small-bio'>Kraticka is working on innovative multi-omics investigations, analyzing transcriptomic, proteomic, and metabolomic data in patients undergoing compromised heart function. Her investigation would aim to unveil biomarkers for Acute Coronary Syndrome and coronary atherosclerosis</p>
-            <div class='member-links'><a class="mini-link" href="mailto:Kratickasinghal09@gmail.com"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M20 4H4a2 2 0 0 0-2 2v12a2
-2 0 0 0 2 2h16a2 2 0 0 0
-2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5
-8-5v2z'/></svg></a><a class="mini-link" href="https://www.linkedin.com/in/kraticka-singhal-1196b1203/" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0
-1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0
-1 2-2h14M8 17v-7H6v7h2M7
-7.75A1.25 1.25 0 1 0 7 5a1.25
-1.25 0 0 0 0 2.75M18
-17v-4.5c0-2.25-2-3.25-3.5-3.25S12
-10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8
-1.75-1.8S15.5 11.55 15.5 12.8V17h2z'/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="member-card poster reveal t-systems" tabindex="0">
+      <img src="members/kraticka.webp" alt="Kraticka Singhal" loading="lazy" decoding="async">
+      <span class="poster-shade" aria-hidden="true"></span>
+      <div class="poster-cap">
+        <h3>Kraticka Singhal</h3>
+        <p class="role">Doctoral Researcher (Joint with PGIMER, Chd)</p>
+      </div>
+      <div class="poster-more">
+        <p class="bio">Kraticka is working on innovative multi-omics investigations, analyzing transcriptomic, proteomic, and metabolomic data in patients undergoing compromised heart function. Her investigation would aim to unveil biomarkers for Acute Coronary Syndrome and coronary atherosclerosis.</p>
+        <ul class="topic-tags"><li>Transcriptomics</li><li>Proteomics</li><li>Cardiology</li></ul>
+        <div class="member-links">
+        <a class="mini-link" href="mailto:Kratickasinghal09@gmail.com" aria-label="Email Kraticka Singhal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        <a class="mini-link" href="https://www.linkedin.com/in/kraticka-singhal-1196b1203/" target="_blank" rel="noopener noreferrer" aria-label="Kraticka Singhal on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 7.75A1.25 1.25 0 1 0 7 5a1.25 1.25 0 0 0 0 2.75M18 17v-4.5c0-2.25-2-3.25-3.5-3.25S12 10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8 1.75-1.8S15.5 11.55 15.5 12.8V17h2z"/></svg></a>
         </div>
-        <div class='member-card reveal'>
-            <img src='members/keshav.png' alt='Keshav Kant' style='object-position:center center'>
-            <h3>Keshav Kant</h3>
-            <p class='role'>Doctoral Researcher</p>
-            <p class='bio small-bio'>Keshav is working on blood–brain barrier transporter modeling, where he would employ structural biology, ligand screening, and molecular dynamics to understand how transporters regulate metabolite movement across the BBB.</p>
-            <div class='member-links'><a class="mini-link" href="mailto:Keshav.ahuja@plaksha.edu.in"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M20 4H4a2 2 0 0 0-2 2v12a2
-2 0 0 0 2 2h16a2 2 0 0 0
-2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5
-8-5v2z'/></svg></a><a class="mini-link" href="https://www.linkedin.com/in/keshav-kant747/" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0
-1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0
-1 2-2h14M8 17v-7H6v7h2M7
-7.75A1.25 1.25 0 1 0 7 5a1.25
-1.25 0 0 0 0 2.75M18
-17v-4.5c0-2.25-2-3.25-3.5-3.25S12
-10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8
-1.75-1.8S15.5 11.55 15.5 12.8V17h2z'/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="member-card poster reveal t-structural" tabindex="0">
+      <img src="members/keshav.webp" alt="Keshav Kant" loading="lazy" decoding="async">
+      <span class="poster-shade" aria-hidden="true"></span>
+      <div class="poster-cap">
+        <h3>Keshav Kant</h3>
+        <p class="role">Doctoral Researcher</p>
+      </div>
+      <div class="poster-more">
+        <p class="bio">Keshav is working on blood&ndash;brain barrier transporter modeling, where he would employ structural biology, ligand screening, and molecular dynamics to understand how transporters regulate metabolite movement across the BBB.</p>
+        <ul class="topic-tags"><li>Structural biology</li><li>Molecular dynamics</li><li>Docking</li></ul>
+        <div class="member-links">
+        <a class="mini-link" href="mailto:keshav.ahuja@plaksha.edu.in" aria-label="Email Keshav Kant"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        <a class="mini-link" href="https://www.linkedin.com/in/keshav-kant747/" target="_blank" rel="noopener noreferrer" aria-label="Keshav Kant on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 7.75A1.25 1.25 0 1 0 7 5a1.25 1.25 0 0 0 0 2.75M18 17v-4.5c0-2.25-2-3.25-3.5-3.25S12 10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8 1.75-1.8S15.5 11.55 15.5 12.8V17h2z"/></svg></a>
         </div>
-        <div class='member-card reveal'>
-            <img src='members/ankit.png' alt='Ankit Patlan' style='object-position:center center'>
-            <h3>Ankit Patlan</h3>
-            <p class='role'>Research Fellow</p>
-            <p class='bio small-bio'>Ankit works on image informatics and building algorithms for automated interpretation of bone-marrow histopathology, which would help understand machine augmented interpretation. This can enable machine-augmented insights into functional biology and disease trigger events.</p>
-            <div class='member-links'><a class="mini-link" href="mailto:Ankit.patlan@plaksha.edu.in"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M20 4H4a2 2 0 0 0-2 2v12a2
-2 0 0 0 2 2h16a2 2 0 0 0
-2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5
-8-5v2z'/></svg></a><a class="mini-link" href="#" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0
-1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0
-1 2-2h14M8 17v-7H6v7h2M7
-7.75A1.25 1.25 0 1 0 7 5a1.25
-1.25 0 0 0 0 2.75M18
-17v-4.5c0-2.25-2-3.25-3.5-3.25S12
-10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8
-1.75-1.8S15.5 11.55 15.5 12.8V17h2z'/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="member-card poster reveal t-systems" tabindex="0">
+      <img src="members/ankit.webp" alt="Ankit Patlan" loading="lazy" decoding="async">
+      <span class="poster-shade" aria-hidden="true"></span>
+      <div class="poster-cap">
+        <h3>Ankit Patlan</h3>
+        <p class="role">Research Fellow</p>
+      </div>
+      <div class="poster-more">
+        <p class="bio">Ankit works on image informatics and building algorithms for automated interpretation of bone-marrow histopathology, which would help understand machine-augmented interpretation. This can enable machine-augmented insights into functional biology and disease trigger events.</p>
+        <ul class="topic-tags"><li>Image informatics</li><li>Histopathology</li><li>Deep learning</li></ul>
+        <div class="member-links">
+        <a class="mini-link" href="mailto:ankit.patlan@plaksha.edu.in" aria-label="Email Ankit Patlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
         </div>
-        <div class='member-card reveal'>
-            <img src='members/paras.png' alt='Paras Verma, Ph.D.' style='object-position:center center'>
-            <h3>Paras Verma, Ph.D.</h3>
-            <p class='role'>Postdoctoral Researcher</p>
-            <p class='bio small-bio'>Paras is working on germline cancer variant curation initiative, focusing on Indian population genetics. He is working on systematically integrates literature mining, genomic datasets, and FAIR-compliant pipelines to build variant repositories, that would enable comparative molecular and population-scale analyses.</p>
-            <div class='member-links'><a class="mini-link" href="mailto:Paras.verma@plaksha.edu.in"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M20 4H4a2 2 0 0 0-2 2v12a2
-2 0 0 0 2 2h16a2 2 0 0 0
-2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5
-8-5v2z'/></svg></a><a class="mini-link" href="https://www.linkedin.com/in/paras-verma-b563052a5/" target="_blank"><svg viewBox='0 0 24 24'><path fill='currentColor'
-d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0
-1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0
-1 2-2h14M8 17v-7H6v7h2M7
-7.75A1.25 1.25 0 1 0 7 5a1.25
-1.25 0 0 0 0 2.75M18
-17v-4.5c0-2.25-2-3.25-3.5-3.25S12
-10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8
-1.75-1.8S15.5 11.55 15.5 12.8V17h2z'/></svg></a></div>
-        </div></div>
+      </div>
+    </article>
+
+    <article class="member-card poster reveal t-systems" tabindex="0">
+      <img src="members/paras.webp" alt="Paras Verma, Ph.D." loading="lazy" decoding="async">
+      <span class="poster-shade" aria-hidden="true"></span>
+      <div class="poster-cap">
+        <h3>Paras Verma, Ph.D.</h3>
+        <p class="role">Postdoctoral Researcher</p>
+      </div>
+      <div class="poster-more">
+        <p class="bio">Paras is working on a germline cancer variant curation initiative, focusing on Indian population genetics. He systematically integrates literature mining, genomic datasets, and FAIR-compliant pipelines to build variant repositories that would enable comparative molecular and population-scale analyses.</p>
+        <ul class="topic-tags"><li>Population genetics</li><li>Variant curation</li><li>FAIR data</li></ul>
+        <div class="member-links">
+        <a class="mini-link" href="mailto:paras.verma@plaksha.edu.in" aria-label="Email Paras Verma"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        <a class="mini-link" href="https://www.linkedin.com/in/paras-verma-b563052a5/" target="_blank" rel="noopener noreferrer" aria-label="Paras Verma on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 7.75A1.25 1.25 0 1 0 7 5a1.25 1.25 0 0 0 0 2.75M18 17v-4.5c0-2.25-2-3.25-3.5-3.25S12 10.5 12 10.5V10H10v7h2v-4.2c0-1.25.75-1.8 1.75-1.8S15.5 11.55 15.5 12.8V17h2z"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <a class="member-card poster join-poster reveal" href="join.html">
+      <span class="plus" aria-hidden="true">+</span>
+      <h3>Your name here?</h3>
+      <p>We are looking for curious people. See open roles &rarr;</p>
+    </a>
+  </div>
 </section>
 
 <section class="alumni-section">
   <h2 class="section-title">Alumni</h2>
   <p class="muted">Where our former members are today.</p>
   <div class="alumni-grid">
-      <div class="alumni-card small reveal">
-        <img class="alumni-thumb" src="members/nupur.png">
-        <h4>Nupur Munjal, Ph.D.</h4>
-        <p class="prev-role">Postdoctoral Fellow</p>
-        <p class="duration">2023–2025</p>
-        <p class="current-pos"><strong>Now:</strong> Asst. Prof. Amity Mohali</p>
-      </div>
-      <div class="alumni-card small reveal">
-        <img class="alumni-thumb" src="members/muskan.png">
-        <h4>Muskan Kumari</h4>
-        <p class="prev-role">Research Fellow</p>
-        <p class="duration">2024–2025</p>
-        <p class="current-pos"><strong>Now:</strong> Doctoral Researcher, University of Helsinki</p>
-      </div>
-      <div class="alumni-card small reveal">
-        <img class="alumni-thumb" src="members/akhil.png">
-        <h4>Akhil Pratap</h4>
-        <p class="prev-role">Research Fellow</p>
-        <p class="duration">2023–2024</p>
-        <p class="current-pos"><strong>Now:</strong> MD VKCAPITALS PVT. LTD.</p>
-      </div></div>
+    <div class="alumni-card small reveal">
+      <img class="alumni-thumb" src="members/nupur.webp" alt="Nupur Munjal, Ph.D." width="80" height="80" loading="lazy" decoding="async">
+      <h3>Nupur Munjal, Ph.D.</h3>
+      <p class="prev-role">Postdoctoral Fellow</p>
+      <p class="duration">2023&ndash;2025</p>
+      <p class="current-pos"><strong>Now:</strong> Asst. Prof. Amity Mohali</p>
+    </div>
+    <div class="alumni-card small reveal">
+      <img class="alumni-thumb" src="members/muskan.webp" alt="Muskan Kumari" width="80" height="80" loading="lazy" decoding="async">
+      <h3>Muskan Kumari</h3>
+      <p class="prev-role">Research Fellow</p>
+      <p class="duration">2024&ndash;2025</p>
+      <p class="current-pos"><strong>Now:</strong> Doctoral Researcher, University of Helsinki</p>
+    </div>
+    <div class="alumni-card small reveal">
+      <img class="alumni-thumb" src="members/akhil.webp" alt="Akhil Pratap" width="80" height="80" loading="lazy" decoding="async">
+      <h3>Akhil Pratap</h3>
+      <p class="prev-role">Research Fellow</p>
+      <p class="duration">2023&ndash;2024</p>
+      <p class="current-pos"><strong>Now:</strong> MD VKCAPITALS PVT. LTD.</p>
+    </div>
+  </div>
 </section>
 
-
-
+</main>
 </div>
-<footer class="site-footer">
-  <p>Designed with AI &middot; Updated and maintained by MOSAIC Lab members</p>
+<nav class="thumb-bar" aria-label="Quick navigation">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>Research</span></a>
+  <a href="members.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span>People</span></a>
+  <a href="updates.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>News</span></a>
+  <button type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Menu</span></button>
+</nav>
+<footer class="msc-footer">
+  <svg class="msc-edge" aria-hidden="true"></svg>
+  <div class="msc-foot-inner">
+    <span class="msc-wm">M<b>O</b>SAIC</span>
+    <p class="msc-tag">Molecular Omics, Structure &amp; Image Computing</p>
+    <div class="msc-meta">Plaksha University &middot; Mohali, India</div>
+    <div class="msc-divider"></div>
+    <nav class="msc-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+    <a href="updates.html">Updates</a>
+      <a href="projects.html">Research</a>
+      <a href="members.html">Members</a>
+      <a href="collaborations.html">Collaborations</a>
+      <a href="publications.html">Publications</a>
+      <a href="join.html">Join</a>
+    </nav>
+    <div class="msc-cr">Crafted with AI, maintained by the lab.<span class="msc-sep">&middot;</span><span class="msc-yr">&copy; 2026 MOSAIC Lab</span></div>
+  </div>
 </footer>
+<script src="footer.js?v=r28" defer></script>
 </body>
 </html>

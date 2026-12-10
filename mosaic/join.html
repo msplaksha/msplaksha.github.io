@@ -4,56 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Join MOSAIC | MOSAIC Lab</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=r28">
+  <meta name="description" content="Opportunities to join MOSAIC Lab at Plaksha University for students, research fellows, and postdoctoral researchers." />
+  <meta name="author" content="MOSAIC Lab, Plaksha University" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Join MOSAIC | MOSAIC Lab" />
+  <meta property="og:description" content="Opportunities to join MOSAIC Lab at Plaksha University for students, research fellows, and postdoctoral researchers." />
+  <meta property="og:url" content="https://msplaksha.github.io/mosaic/join.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="media/logo/icon-32.png?v=3" type="image/png">
+  <link rel="apple-touch-icon" href="media/logo/icon-180.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap"></noscript>
+  <script>(function(){try{var r=document.documentElement;if(localStorage.getItem("theme")==="light"){r.setAttribute("data-theme","light");}localStorage.removeItem("motion");}catch(e){}})();</script>
+  <script>window.mosaicIsLight=function(el){return document.documentElement.getAttribute("data-theme")==="light"&&!(el&&el.closest&&el.closest(".dark-island"));};</script>
+  <script src="theme-runtime.js?v=r28" defer></script>
+  <script src="nav-runtime.js?v=r28" defer></script>
+  <script src="canvas-runtime.js?v=r28" defer></script>
+  <script src="motion/page-bg.js?v=r28" defer></script>
+  <script src="motion/card-tilt.js?v=r28" defer></script>
+  <meta name="theme-color" content="#14161c">
 </head>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const toggle = document.getElementById("theme-toggle");
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved === "light") {
-    root.setAttribute("data-theme","light");
-    toggle.textContent = "☀️";
-  } else {
-    toggle.textContent = "🌙";
-  }
-  toggle?.addEventListener("click", () => {
-    const lightMode = root.getAttribute("data-theme") === "light";
-    if (lightMode) {
-      root.removeAttribute("data-theme");
-      toggle.textContent = "🌙";
-      localStorage.setItem("theme","dark");
-    } else {
-      root.setAttribute("data-theme","light");
-      toggle.textContent = "☀️";
-      localStorage.setItem("theme","light");
-    }
-  });
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const menuButton = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
-  if (!menuButton || !nav) return;
-
-  function closeMenu() {
-    nav.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded", "false");
-  }
-
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 860) closeMenu();
-  });
-});
-</script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const buttons = document.querySelectorAll(".abstract-toggle");
@@ -73,140 +46,56 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  document.querySelectorAll("[data-update-status]").forEach(tag => {
-    const start = new Date(`${tag.dataset.startDate}T00:00:00`);
-    const end = new Date(`${tag.dataset.endDate || tag.dataset.startDate}T00:00:00`);
-    tag.classList.remove("is-upcoming", "is-ongoing");
-
-    if (today < start) {
-      tag.textContent = "Upcoming";
-      tag.classList.add("is-upcoming");
-    } else if (today <= end) {
-      tag.textContent = "Ongoing";
-      tag.classList.add("is-ongoing");
-    } else {
-      tag.textContent = "";
-    }
-  });
-});
-</script>
-<script>
 // Fade-up on scroll for .reveal elements
 document.addEventListener("DOMContentLoaded", function () {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.remove("reveal-pending");
         e.target.classList.add("revealed");
         obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
-      el.classList.add("revealed");
-    } else {
-      el.classList.add("reveal-pending");
-      obs.observe(el);
-    }
-  });
+  }, { rootMargin: "0px 0px 200% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
 });
 </script>
 
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="container">
 
 <header class="site-header">
   <div class="brand">
-    <a href="index.html" class="logo-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="logo-img" aria-label="MOSAIC logo">
-  <defs>
-    <clipPath id="lc"><circle cx="40" cy="40" r="36"/></clipPath>
-    <style>
-      .lt{animation:lt 4s ease-in-out infinite}
-      .lt:nth-child(1){animation-delay:0s}
-      .lt:nth-child(2){animation-delay:.4s}
-      .lt:nth-child(3){animation-delay:.8s}
-      .lt:nth-child(4){animation-delay:1.2s}
-      .lt:nth-child(5){animation-delay:1.6s}
-      .lt:nth-child(6){animation-delay:2s}
-      .lt:nth-child(7){animation-delay:2.4s}
-      .lt:nth-child(8){animation-delay:2.8s}
-      .lt:nth-child(9){animation-delay:.2s}
-      .lt:nth-child(10){animation-delay:.6s}
-      .lt:nth-child(11){animation-delay:1s}
-      .lt:nth-child(12){animation-delay:1.4s}
-      .lt:nth-child(13){animation-delay:1.8s}
-      .lt:nth-child(14){animation-delay:2.2s}
-      .lt:nth-child(15){animation-delay:2.6s}
-      .lt:nth-child(16){animation-delay:3s}
-      @keyframes lt{0%,100%{opacity:.45}50%{opacity:.95}}
-      .flow-ring{animation:spin 18s linear infinite}
-      @keyframes spin{from{transform:rotate(0deg) translate(-40px,-40px)}
-                       to{transform:rotate(360deg) translate(-40px,-40px)}}
-    </style>
-  </defs>
-  <!-- border ring -->
-  <circle cx="40" cy="40" r="36" fill="#0e0e14" stroke="url(#lg1)" stroke-width="1.5"/>
-  <defs>
-    <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7b61ff"/>
-      <stop offset="50%" stop-color="#ff6fd8"/>
-      <stop offset="100%" stop-color="#3ee8b5"/>
-    </linearGradient>
-  </defs>
-  <!-- mosaic tiles clipped to circle -->
-  <g clip-path="url(#lc)">
-    <rect class="lt" x="4"  y="4"  width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="23" y="4"  width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="42" y="4"  width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="61" y="4"  width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="4"  y="23" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="23" y="23" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="42" y="23" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="61" y="23" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="4"  y="42" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="23" y="42" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="42" y="42" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="61" y="42" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="4"  y="61" width="17" height="17" rx="2" fill="#7b61ff"/>
-    <rect class="lt" x="23" y="61" width="17" height="17" rx="2" fill="#ff6fd8"/>
-    <rect class="lt" x="42" y="61" width="17" height="17" rx="2" fill="#3ee8b5"/>
-    <rect class="lt" x="61" y="61" width="17" height="17" rx="2" fill="#7b61ff"/>
-  </g>
-  <!-- M letter overlay -->
-  <text x="40" y="52" text-anchor="middle"
-        font-family="Space Grotesk,system-ui,sans-serif"
-        font-size="38" font-weight="900"
-        fill="white" opacity="0.92">M</text>
-</svg></a>
+    <a href="index.html" class="logo-link"><span class="logo-tree" role="img" aria-label="MOSAIC Lab logo"></span></a>
     <div class="brand-text">
-      <span class="brand-wordmark">M<span class="brand-o">O</span>SAIC</span>
-      <p class="brand-sub">Lab &middot; Molecular Omics, Structure &amp; Image Computing</p>
+      <span class="brand-name">MOSAIC <span>LAB</span></span>
+      <span class="brand-tag">Molecular Omics, Structure &amp; Image Computing</span>
     </div>
   </div>
-  <button id="menu-toggle" class="menu-toggle" type="button"
-          aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="site-nav" class="header-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="updates.html">Updates</a>
-    <a href="projects.html">Research</a>
-    <a href="members.html">Members</a>
-    <a href="collaborations.html">Collaborations</a>
-    <a href="publications.html">Publications</a>
-    <a href="join.html" class="active-nav">Join</a>
-    <button id="theme-toggle" class="theme-toggle">🌙</button>
+  <nav class="header-nav" aria-label="Primary">
+    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <ul id="site-menu" class="site-menu" popover="auto">
+      <li class="menu-close-item"><button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="updates.html">Updates</a></li>
+      <li><a href="projects.html">Research</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="collaborations.html">Collaborations</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="join.html" class="active-nav">Join</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between dark and light theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 12.7A8 8 0 1 1 11.3 4a6.5 6.5 0 0 0 8.7 8.7z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></g></svg>
+    </button>
   </nav>
 </header>
+<main>
 
 
 <section class="join-hero-section">
-  <h2 class="section-title">Join MOSAIC</h2>
+  <h1 class="section-title">Join MOSAIC</h1>
+  <h2 class="sr-only">How to join</h2>
   <p class="join-lead">
     We are a computational biology lab using AI, structural biology, and multi-scale data to understand
     diseases that matter most in India.
@@ -217,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </p>
   <div class="cta-row" style="margin-top:var(--space-4)">
     <a class="btn" href="mailto:msplaksha[@]gmail[dot]com">Write to us</a>
-    <a class="btn btn-outline" href="https://github.com/msplaksha" target="_blank">Our GitHub</a>
+    <a class="btn btn-outline" href="https://github.com/msplaksha" target="_blank" rel="noopener noreferrer">Our GitHub</a>
   </div>
 </section>
 
@@ -225,24 +114,20 @@ document.addEventListener("DOMContentLoaded", function () {
   <h3 class="sub-title">Why MOSAIC?</h3>
   <div class="join-why-grid">
     <div class="join-why-card">
-      <span class="join-why-icon" style="color:var(--accent1)">◎</span>
       <h4>Frontier problems</h4>
       <p>Work on real open questions, from protein structure and cryo-EM to single-cell transcriptomics. Nothing here is solved yet.</p>
     </div>
     <div class="join-why-card">
-      <span class="join-why-icon" style="color:var(--accent2)">◑</span>
       <h4>Clinical translation</h4>
-      <p>Our partners span PGIMER, Tata Memorial, IISER Mohali, and Panjab University, giving
+      <p>Our partners span PGIMER, IISER Mohali, Panjab University and University Hospital Mannheim, giving
       you a direct path from computation to patient-relevant insight.</p>
     </div>
     <div class="join-why-card">
-      <span class="join-why-icon" style="color:var(--accent3)">◐</span>
       <h4>Open, flat culture</h4>
       <p>We value intellectual honesty, creative risk-taking, and the freedom to own your research
       direction from day one. Good ideas come from everywhere.</p>
     </div>
     <div class="join-why-card">
-      <span class="join-why-icon" style="color:var(--accent1)">◒</span>
       <h4>Built for India</h4>
       <p>We study biology through the lens of India's genetic diversity and disease burden,
       and that perspective makes the science richer and more impactful.</p>
@@ -258,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
     We value scientific depth over pedigree.
   </p>
   <div class="join-roles-grid">
-    <div class="join-role-card"><span class="join-role-icon">◈</span><span>Structural Biologist</span></div><div class="join-role-card"><span class="join-role-icon">◇</span><span>Image Computing Researcher</span></div><div class="join-role-card"><span class="join-role-icon">◆</span><span>AI + Multiomics Integration Scientist</span></div><div class="join-role-card"><span class="join-role-icon">◉</span><span>Computational Biologist</span></div><div class="join-role-card"><span class="join-role-icon">◎</span><span>Bioinformatics Research Trainee</span></div>
+    <div class="join-role-card"><span>Structural Biologist</span></div><div class="join-role-card"><span>Image Computing Researcher</span></div><div class="join-role-card"><span>AI + Multiomics Integration Scientist</span></div><div class="join-role-card"><span>Computational Biologist</span></div><div class="join-role-card"><span>Bioinformatics Research Trainee</span></div>
   </div>
 </section>
 
@@ -280,9 +165,34 @@ document.addEventListener("DOMContentLoaded", function () {
 </section>
 
 
+</main>
 </div>
-<footer class="site-footer">
-  <p>Designed with AI &middot; Updated and maintained by MOSAIC Lab members</p>
+<nav class="thumb-bar" aria-label="Quick navigation">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>Research</span></a>
+  <a href="members.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span>People</span></a>
+  <a href="updates.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>News</span></a>
+  <button type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Menu</span></button>
+</nav>
+<footer class="msc-footer">
+  <svg class="msc-edge" aria-hidden="true"></svg>
+  <div class="msc-foot-inner">
+    <span class="msc-wm">M<b>O</b>SAIC</span>
+    <p class="msc-tag">Molecular Omics, Structure &amp; Image Computing</p>
+    <div class="msc-meta">Plaksha University &middot; Mohali, India</div>
+    <div class="msc-divider"></div>
+    <nav class="msc-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+    <a href="updates.html">Updates</a>
+      <a href="projects.html">Research</a>
+      <a href="members.html">Members</a>
+      <a href="collaborations.html">Collaborations</a>
+      <a href="publications.html">Publications</a>
+      <a href="join.html">Join</a>
+    </nav>
+    <div class="msc-cr">Crafted with AI, maintained by the lab.<span class="msc-sep">&middot;</span><span class="msc-yr">&copy; 2026 MOSAIC Lab</span></div>
+  </div>
 </footer>
+<script src="footer.js?v=r28" defer></script>
 </body>
 </html>
